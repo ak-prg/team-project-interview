@@ -11,8 +11,13 @@ export const store = configureStore({
   },
 });
 
+let savedItems = store.getState().cart.items;
+
 store.subscribe(() => {
-  saveCart(store.getState().cart.items);
+  const items = store.getState().cart.items;
+  if (items === savedItems) return;
+  savedItems = items;
+  saveCart(items);
 });
 
 export type RootState = ReturnType<typeof store.getState>;
