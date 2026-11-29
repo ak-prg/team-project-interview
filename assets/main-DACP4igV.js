@@ -11478,24 +11478,30 @@ var PopStateEventType = "popstate";
 function isLocation(obj) {
 	return typeof obj === "object" && obj != null && "pathname" in obj && "search" in obj && "hash" in obj && "state" in obj && "key" in obj;
 }
-function createBrowserHistory(options = {}) {
-	function createBrowserLocation(window2, globalHistory) {
-		let maskedLocation = globalHistory.state?.masked;
-		let { pathname, search, hash } = maskedLocation || window2.location;
+function createHashHistory(options = {}) {
+	function createHashLocation(window2, globalHistory) {
+		let { pathname = "/", search = "", hash = "" } = parsePath(window2.location.hash.substring(1));
+		if (!pathname.startsWith("/") && !pathname.startsWith(".")) pathname = "/" + pathname;
 		return createLocation("", {
 			pathname,
 			search,
 			hash
-		}, globalHistory.state && globalHistory.state.usr || null, globalHistory.state && globalHistory.state.key || "default", maskedLocation ? {
-			pathname: window2.location.pathname,
-			search: window2.location.search,
-			hash: window2.location.hash
-		} : void 0);
+		}, globalHistory.state && globalHistory.state.usr || null, globalHistory.state && globalHistory.state.key || "default");
 	}
-	function createBrowserHref(window2, to) {
-		return typeof to === "string" ? to : createPath(to);
+	function createHashHref(window2, to) {
+		let base = window2.document.querySelector("base");
+		let href = "";
+		if (base && base.getAttribute("href")) {
+			let url = window2.location.href;
+			let hashIndex = url.indexOf("#");
+			href = hashIndex === -1 ? url : url.slice(0, hashIndex);
+		}
+		return href + "#" + (typeof to === "string" ? to : createPath(to));
 	}
-	return getUrlBasedHistory(createBrowserLocation, createBrowserHref, null, options);
+	function validateHashLocation(location, to) {
+		warning(location.pathname.charAt(0) === "/", `relative pathnames are not supported in hash history.push(${JSON.stringify(to)})`);
+	}
+	return getUrlBasedHistory(createHashLocation, createHashHref, validateHashLocation, options);
 }
 function invariant(value, message) {
 	if (value === false || value === null || typeof value === "undefined") throw new Error(message);
@@ -16038,12 +16044,12 @@ var isBrowser2 = typeof window !== "undefined" && typeof window.document !== "un
 try {
 	if (isBrowser2) window.__reactRouterVersion = "7.18.6";
 } catch (e) {}
-function createBrowserRouter(routes, opts) {
+function createHashRouter(routes, opts) {
 	return createRouter({
 		basename: opts?.basename,
 		getContext: opts?.getContext,
 		future: opts?.future,
-		history: createBrowserHistory({ window: opts?.window }),
+		history: createHashHistory({ window: opts?.window }),
 		hydrationData: opts?.hydrationData || parseHydrationData(),
 		routes,
 		mapRouteProperties,
@@ -16582,12 +16588,12 @@ var CART_STORAGE_KEY = "parts-by-cart";
 var TEAM = [{
 	login: "ak-prg",
 	url: "https://github.com/ak-prg",
-	photo: "/team/ak-prg.webp",
+	photo: "team/ak-prg.webp",
 	contribution: "Разработал корзину: добавление и удаление товаров, изменение количества, расчёт итоговой стоимости с учётом доставки и скидки по промокоду, а также unit-тесты для этой логики. Сверстал шапку сайта с адаптивным бургер-меню для мобильных устройств, футер и страницу «О нас»."
 }, {
 	login: "rockabil",
 	url: "https://github.com/rockabil",
-	photo: "/team/rockabil.webp",
+	photo: "team/rockabil.webp",
 	contribution: "Создал дизайн проекта в Figma и задал общий визуальный стиль магазина. Разработал каталог: список товаров с карточками, разбиение по категориям и пагинацию, а также страницу с подробной информацией о каждой запчасти."
 }];
 // src/components/header/useBurgerMenu.ts
@@ -17159,7 +17165,7 @@ function Footer() {
 					className: "footer__team",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						className: "footer__github",
-						src: "/github.svg",
+						src: "github.svg",
 						alt: "GitHub"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 						className: "footer__links caption-text",
@@ -17181,7 +17187,7 @@ function Footer() {
 					target: "_blank",
 					rel: "noopener noreferrer",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-						src: "/school.svg",
+						src: "school.svg",
 						alt: "RS School"
 					})
 				})
@@ -19204,7 +19210,7 @@ var PartPage = () => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: "Part" }) });
 };
 // src/router.tsx
-var router = createBrowserRouter([{
+var router = createHashRouter([{
 	element: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MainLayout, {}),
 	children: [
 		{
@@ -19262,4 +19268,4 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {})
 }) }));
 
-//# sourceMappingURL=main-8o0mGjQD.js.map
+//# sourceMappingURL=main-DACP4igV.js.map
