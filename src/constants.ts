@@ -9,30 +9,23 @@ export const TEAM = [
   {
     login: 'ak-prg',
     url: 'https://github.com/ak-prg',
+    photo: '/team/ak-prg.webp',
     contribution:
-      'Корзина, страница "О нас". ' +
-      'Lorem ipsum dolor sit amet, ' +
-      'consectetur adipiscing elit, sed do eiusmod tempor incididunt ' +
-      'ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis ' +
-      'nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo' +
-      'consequat. Duis aute irure dolor in reprehenderit in voluptate velit ' +
-      'esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat ' +
-      'cupidatat non proident, sunt in culpa qui officia deserunt mollit' +
-      ' anim id est laborum.',
+      'Разработал корзину: добавление и удаление товаров, изменение ' +
+      'количества, расчёт итоговой стоимости с учётом доставки и скидки ' +
+      'по промокоду, а также unit-тесты для этой логики. Сверстал шапку ' +
+      'сайта с адаптивным бургер-меню для мобильных устройств, футер ' +
+      'и страницу «О нас».',
   },
   {
     login: 'rockabil',
     url: 'https://github.com/rockabil',
+    photo: '/team/rockabil.webp',
     contribution:
-      'Дизайн в Figma, роутинг. ' +
-      'Lorem ipsum dolor sit amet, ' +
-      'consectetur adipiscing elit, sed do eiusmod tempor incididunt ' +
-      'ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis ' +
-      'nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo' +
-      'consequat. Duis aute irure dolor in reprehenderit in voluptate velit ' +
-      'esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat ' +
-      'cupidatat non proident, sunt in culpa qui officia deserunt mollit' +
-      ' anim id est laborum.',
+      'Создал дизайн проекта в Figma и задал общий визуальный стиль ' +
+      'магазина. Разработал каталог: список товаров с карточками, ' +
+      'разбиение по категориям и пагинацию, а также страницу с подробной ' +
+      'информацией о каждой запчасти.',
   },
 ];
 
