@@ -79,6 +79,8 @@
 
 .product-card__value {
   color: var(--text-strong);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
 }
 
 .product-card__aside {
@@ -197,7 +199,7 @@
   }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 385px) {
   .product-card {
     max-width: 375px;
     height: 100%;
