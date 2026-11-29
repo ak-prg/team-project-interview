@@ -17,7 +17,7 @@
   border-radius: var(--radius);
   background-color: var(--bg-page);
   color: var(--text-strong);
-  flex: 1 1 200px;
+  flex: 1 1 auto;
 }
 
 .catalog-filters__input:focus,
@@ -30,7 +30,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 200px;
+  flex: 1 1 auto;
 }
 
 .catalog-filters__input--price {
@@ -62,9 +62,21 @@
   .catalog-filters {
     flex-direction: column;
     align-items: stretch;
+    flex-wrap: nowrap;
   }
 
   .catalog-filters__price-group {
     width: 100%;
+    flex: none;
+  }
+
+  .catalog-filters__input,
+  .catalog-filters__select {
+    width: 100%;
+    flex: none;
+  }
+
+  .catalog-filters__input--price {
+    flex: 1;
   }
 }
