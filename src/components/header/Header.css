@@ -2,6 +2,9 @@
   padding: 1.25rem;
   background-color: var(--bg-accent);
   color: var(--text-on-accent);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .header__container {
@@ -42,6 +45,7 @@
 .header__menu-text {
   font-size: var(--font-size-total);
   font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
 }
 
 .header__search-bar {
@@ -69,6 +73,7 @@
 .header__nav-item {
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
 }
 
 .header__burger {
