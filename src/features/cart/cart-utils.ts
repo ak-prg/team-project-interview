@@ -29,9 +29,6 @@ export const validateQuantity = (quantity: number, stock: number): boolean => {
 export const canIncreaseQuantity = (item: CartItem): boolean =>
   validateQuantity(getIncreasedQuantity(item), item.product.stock);
 
-export const isInCart = (items: CartItem[], id: string): boolean =>
-  items.some((item) => item.product.id === id);
-
 export const formatPrice = (cents: number): string =>
   `${(cents / 100).toFixed(2)} BYN`;
 

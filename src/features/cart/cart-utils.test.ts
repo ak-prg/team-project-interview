@@ -6,7 +6,6 @@ import {
   getIncreasedQuantity,
   getDecreasedQuantity,
   calculateTotalQuantity,
-  isInCart,
   formatPrice,
   validateQuantity,
   calculateCartSubtotal,
@@ -126,22 +125,6 @@ describe('canIncreaseQuantity', () => {
 
   test('запрещает увеличение, если на складе нет данного количества', () => {
     expect(canIncreaseQuantity(createItem(lamp, 3))).toBe(false);
-  });
-});
-
-describe('isInCart', () => {
-  const cart = [createItem(filter, 1), createItem(lamp, 2)];
-
-  test('находит товар в корзине', () => {
-    expect(isInCart(cart, 'p4')).toBe(true);
-  });
-
-  test('возвращает false для отсутствующего товара', () => {
-    expect(isInCart(cart, 'p999')).toBe(false);
-  });
-
-  test('возвращает false для пустой корзины', () => {
-    expect(isInCart([], 'p1')).toBe(false);
   });
 });
 
