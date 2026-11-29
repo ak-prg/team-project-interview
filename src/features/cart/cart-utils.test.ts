@@ -290,4 +290,19 @@ describe('calculateOrderTotal', () => {
     );
     expect(total).toBe(subtotal - discount + delivery);
   });
+
+  test('Повторный расчет дает тот же результат и не мутирует корзину', () => {
+    const item = createItem(filter, 2);
+    const cart = [item];
+    const first = calculateOrderTotal(cart, PROMO_CODE);
+    const second = calculateOrderTotal(cart, PROMO_CODE);
+    expect(second).toEqual(first);
+    expect(item.quantity).toBe(2);
+  });
+
+  test('Не применяет скидку дважды', () => {
+    const product = createProduct(PROMO_MIN_SUBTOTAL);
+    const items = [createItem(product, 1)];
+    expect(calculateOrderTotal(items, PROMO_CODE.repeat(2)).discount).toBe(0);
+  });
 });

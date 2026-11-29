@@ -16,6 +16,7 @@ const createProduct = (id: string, stock: number): Product =>
     origNumber: `ON-${id}`,
     name: `Товар ${id}`,
     producer: 'TEST',
+    category: 'Система питания',
     images: [],
     price: 1000,
     stock,
