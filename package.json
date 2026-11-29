@@ -11,7 +11,8 @@
     "format": "prettier --check .",
     "format:write": "prettier --write .",
     "prepare": "husky",
-    "deploy": "npm run build && gh-pages -d dist"
+    "deploy": "npm run build && gh-pages -d dist",
+    "deploy:alex": "ssh-agent bash -c 'ssh-add ~/.ssh/id_ed25519_alex && GIT_SSH_COMMAND=\"ssh -o IdentityAgent=$SSH_AUTH_SOCK\" npm run deploy'"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [

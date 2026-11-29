@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createHashRouter } from 'react-router-dom';
 import { MainLayout } from './components/main-layout/MainLayout';
 import {
   CatalogPage,
@@ -9,7 +9,7 @@ import {
 } from './pages';
 import { ROUTES } from './routes';
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
   {
     element: <MainLayout />,
     children: [
