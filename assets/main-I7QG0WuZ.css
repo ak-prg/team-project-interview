@@ -414,6 +414,8 @@
 
 .product-card__value {
   color: var(--text-strong);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
 }
 
 .product-card__aside {
@@ -532,7 +534,7 @@
   }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 385px) {
   .product-card {
     max-width: 375px;
     height: 100%;
@@ -553,6 +555,88 @@
 
   .product-card__info {
     grid-template-columns: 1fr;
+  }
+}
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-filters__input,
+.catalog-filters__select {
+  padding: 8px 12px;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  background-color: var(--bg-page);
+  color: var(--text-strong);
+  flex: 1 1 auto;
+}
+
+.catalog-filters__input:focus,
+.catalog-filters__select:focus {
+  outline: 2px solid var(--border-accent);
+  outline-offset: 2px;
+}
+
+.catalog-filters__price-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+
+.catalog-filters__input--price {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog-filters__dash {
+  color: var(--text-muted);
+}
+
+.catalog-filters__reset {
+  padding: 8px 16px;
+  background-color: transparent;
+  color: var(--text-accent);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.catalog-filters__reset:hover {
+  background-color: var(--bg-accent);
+  color: var(--text-on-accent);
+}
+
+@media (max-width: 799px) {
+  .catalog-filters {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+  }
+
+  .catalog-filters__price-group {
+    width: 100%;
+    flex: none;
+  }
+
+  .catalog-filters__input,
+  .catalog-filters__select {
+    width: 100%;
+    flex: none;
+  }
+
+  .catalog-filters__input--price {
+    flex: 1;
   }
 }
 .pagination {
@@ -612,6 +696,10 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.heading-text {
+  text-transform: uppercase;
 }
 
 @media (max-width: 799px) {

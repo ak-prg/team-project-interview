@@ -16596,6 +16596,19 @@ var TEAM = [{
 	photo: "team/rockabil.webp",
 	contribution: "Создал дизайн проекта в Figma и задал общий визуальный стиль магазина. Подготовил данные о товарах, включая фото. Разработал каталог: список товаров с карточками, разбиение по категориям и пагинацию, а также фильтр для каталога."
 }];
+var CATEGORIES = [
+	"Ходовая",
+	"Тормозная система",
+	"Система питания",
+	"Впускная система",
+	"Выпускная система",
+	"Двигатель",
+	"Трансмиссия и КПП",
+	"Фильтры",
+	"Кузовные детали",
+	"Система охлаждения",
+	"Система ГРМ"
+];
 // src/components/header/useBurgerMenu.ts
 var DESKTOP_QUERY = `(min-width: 800px)`;
 var OUTSIDE_MENU = "main, footer, .header__logo-wrapper, .header__search-bar";
@@ -18567,6 +18580,94 @@ var ProductCard = ({ product }) => {
 		]
 	});
 };
+// src/features/catalog/catalogFilters.tsx
+var CatalogFilters = ({ filters, sortOrder, onFilterChange, onSortChange, onReset }) => {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "catalog-filters",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				type: "text",
+				className: "catalog-filters__input body-text",
+				placeholder: "Поиск по названию...",
+				value: filters.query,
+				onChange: (e) => onFilterChange({
+					...filters,
+					query: e.target.value
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+				className: "catalog-filters__select body-text",
+				value: filters.category,
+				onChange: (e) => onFilterChange({
+					...filters,
+					category: e.target.value
+				}),
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+					value: "all",
+					children: "Все категории"
+				}), CATEGORIES.map((cat) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+					value: cat,
+					children: cat
+				}, cat))]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "catalog-filters__price-group",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						type: "number",
+						className: "catalog-filters__input catalog-filters__input--price body-text",
+						placeholder: "Цена от (BYN)",
+						value: filters.minPrice,
+						onChange: (e) => onFilterChange({
+							...filters,
+							minPrice: e.target.value
+						}),
+						min: "0"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "catalog-filters__dash",
+						children: "—"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						type: "number",
+						className: "catalog-filters__input catalog-filters__input--price body-text",
+						placeholder: "Цена до (BYN)",
+						value: filters.maxPrice,
+						onChange: (e) => onFilterChange({
+							...filters,
+							maxPrice: e.target.value
+						}),
+						min: "0"
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+				className: "catalog-filters__select body-text",
+				value: sortOrder,
+				onChange: (e) => onSortChange(e.target.value),
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						value: "default",
+						children: "По умолчанию"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						value: "asc",
+						children: "Цена: по возрастанию"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						value: "desc",
+						children: "Цена: по убыванию"
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				className: "catalog-filters__reset action-text",
+				onClick: onReset,
+				children: "Сбросить"
+			})
+		]
+	});
+};
 // src/components/pagination/Pagination.tsx
 var Pagination = ({ currentPage, totalPages, onPageChange }) => {
 	if (totalPages <= 1) return null;
@@ -18606,6 +18707,26 @@ var Pagination = ({ currentPage, totalPages, onPageChange }) => {
 				children: ">>"
 			})
 		]
+	});
+};
+// src/features/catalog/catalog-utils.ts
+var filterProducts = (products, { query, category, minPrice, maxPrice }) => {
+	return products.filter((product) => {
+		const matchesQuery = product.name.toLowerCase().includes(query.trim().toLowerCase());
+		const matchesCategory = category === "all" || product.category === category;
+		const min = minPrice.trim() !== "" ? Number(minPrice) * 100 : null;
+		const max = maxPrice.trim() !== "" ? Number(maxPrice) * 100 : null;
+		const matchesMinPrice = min !== null ? product.price >= min : true;
+		const matchesMaxPrice = max !== null ? product.price <= max : true;
+		return matchesQuery && matchesCategory && matchesMinPrice && matchesMaxPrice;
+	});
+};
+var sortProducts = (products, order) => {
+	if (order === "default") return [...products];
+	return [...products].sort((a, b) => {
+		if (order === "asc") return a.price - b.price;
+		if (order === "desc") return b.price - a.price;
+		return 0;
 	});
 };
 // src/features/catalog/ProductList.tsx
@@ -18960,12 +19081,30 @@ var products = [
 	}
 ];
 var ITEMS_PER_PAGE = 10;
+var initialFilters = {
+	query: "",
+	category: "all",
+	minPrice: "",
+	maxPrice: ""
+};
 var ProductList = () => {
+	const [filters, setFilters] = (0, import_react.useState)(initialFilters);
+	const [sortOrder, setSortOrder] = (0, import_react.useState)("default");
 	const [currentPage, setCurrentPage] = (0, import_react.useState)(1);
-	const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
+	const processedProducts = (0, import_react.useMemo)(() => {
+		return sortProducts(filterProducts(products, filters), sortOrder);
+	}, [filters, sortOrder]);
+	const totalPages = Math.ceil(processedProducts.length / ITEMS_PER_PAGE);
 	const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-	const endIndex = startIndex + ITEMS_PER_PAGE;
-	const currentProducts = products.slice(startIndex, endIndex);
+	const currentProducts = processedProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+	const handleFilterChange = (newFilters) => {
+		setFilters(newFilters);
+		setCurrentPage(1);
+	};
+	const handleSortChange = (newSortOrder) => {
+		setSortOrder(newSortOrder);
+		setCurrentPage(1);
+	};
 	const handlePageChange = (page) => {
 		setCurrentPage(page);
 		window.scrollTo({
@@ -18973,22 +19112,43 @@ var ProductList = () => {
 			behavior: "smooth"
 		});
 	};
+	const handleReset = () => {
+		setFilters(initialFilters);
+		setSortOrder("default");
+		setCurrentPage(1);
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "product-list",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "product-list__title heading-text",
-				children: "ЗАПЧАСТИ"
+				children: "Запчасти"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatalogFilters, {
+				filters,
+				sortOrder,
+				onFilterChange: handleFilterChange,
+				onSortChange: handleSortChange,
+				onReset: handleReset
+			}),
+			processedProducts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "product-list__empty",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "title-text",
+					children: "По вашему запросу ничего не найдено."
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					className: "action-text",
+					onClick: handleReset,
+					children: "Сбросить фильтры"
+				})]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "product-list__items",
 				children: currentProducts.map((product) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProductCard, { product }, product.id))
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pagination, {
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pagination, {
 				currentPage,
 				totalPages,
 				onPageChange: handlePageChange
-			})
+			})] })
 		]
 	});
 };
@@ -19268,4 +19428,4 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {})
 }) }));
 
-//# sourceMappingURL=main-C73JKJ9A.js.map
+//# sourceMappingURL=main-D5K1kZ5P.js.map
