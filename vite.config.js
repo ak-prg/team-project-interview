@@ -8,6 +8,11 @@ const SRC = resolve(__dirname, 'src');
 
 export default defineConfig({
   plugins: [react()],
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: resolve(SRC, 'setupTests.ts'),
+  },
   root: SRC,
   cacheDir: resolve(__dirname, 'node_modules/.vite'),
   publicDir: resolve(SRC, 'assets'),
