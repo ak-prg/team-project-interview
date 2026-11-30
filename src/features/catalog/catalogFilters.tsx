@@ -1,7 +1,7 @@
 import type { Category } from '../../constants';
 import { CATEGORIES } from '../../constants';
 import type { FilterParams, SortOrder } from './catalog-utils';
-import './CatalogFilters.css';
+import './catalogFilters.css';
 
 interface CatalogFiltersProps {
   filters: FilterParams;
